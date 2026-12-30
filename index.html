@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>For My Love ❤️</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #ffe6eb, #ffd1dc);
+            font-family: Georgia, serif;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            text-align: center;
+            overflow: hidden;
+        }
+
+        .container {
+            padding: 30px;
+            animation: fadeIn 2s ease;
+            position: relative;
+            z-index: 2;
+        }
+
+        h1 {
+            color: #a83255;
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+
+        p {
+            color: #7a4052;
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+        }
+
+        button {
+            background: #d94f70;
+            color: white;
+            border: none;
+
+            padding: 15px 35px;
+            border-radius: 30px;
+
+            font-size: 1rem;
+            cursor: pointer;
+
+            transition: 0.3s;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+        }
+
+        button:hover {
+            background: #b83258;
+            transform: scale(1.08);
+        }
+
+.hearts-container {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.heart {
+    position: absolute;
+    color: #e75480;
+    opacity: 0.5;
+    animation: float 5s ease-in-out infinite alternate;
+    user-select: none;
+}
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-25px);
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        /* LOVE LETTER STYLING */
+
+.letter-container {
+    display: none;
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 650px;
+    padding: 20px;
+    animation: fadeIn 1.5s ease;
+}
+
+.letter-paper {
+    background: #fffaf0;
+    padding: 45px 35px;
+    border-radius: 8px;
+
+    box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+
+    text-align: left;
+    min-height: 400px;
+}
+
+.letter-paper h2 {
+    font-family: cursive;
+    color: #a83255;
+    font-size: 2rem;
+    margin-bottom: 25px;
+}
+
+#typedLetter {
+    font-family: cursive;
+    font-size: 1.3rem;
+    line-height: 1.9;
+    color: #633b45;
+    white-space: pre-wrap;
+}
+
+.signature {
+    display: none;
+    margin-top: 35px;
+    font-family: cursive;
+    font-size: 1.5rem;
+    color: #a83255;
+    text-align: right;
+}
+    </style>
+</head>
+
+<body>
+
+  <div class="hearts-container" aria-hidden="true"></div>
+  <div class="container">
+
+    <h1>To Ebelyn </h1>
+
+    <p>
+        Happy Valentine's Day, My Chikibonbon❤️
+    </p>
+
+    <button>
+        Open Your Letter 💌
+    </button>
+
+</div>
+<!-- Love Letter Section -->
+<div class="letter-container" id="letterContainer">
+
+    <div class="letter-paper">
+
+        <h2>My Love, ❤️</h2>
+
+        <p id="typedLetter"></p>
+
+        <div class="signature" id="signature">
+            Always thinking about you,<br>
+            Nixon Reyes Contreras ❤️
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+    const heartsContainer = document.querySelector(".hearts-container");
+
+    for (let i = 0; i < 25; i++) {
+        const heart = document.createElement("div");
+
+        heart.classList.add("heart");
+        heart.innerHTML = "❤️";
+
+        // Random positions around the screen
+        heart.style.left = Math.random() * 95 + "%";
+        heart.style.top = Math.random() * 95 + "%";
+
+        // Random heart sizes
+        heart.style.fontSize = (15 + Math.random() * 30) + "px";
+
+        // Different animation speeds
+        heart.style.animationDuration = (3 + Math.random() * 5) + "s";
+
+        // Different animation delays
+        heart.style.animationDelay = (Math.random() * -5) + "s";
+
+        heartsContainer.appendChild(heart);
+    }
+    // LOVE LETTER ANIMATION
+
+const openButton = document.querySelector(".container button");
+
+const welcomeScreen = document.querySelector(".container");
+
+const letterContainer = document.getElementById("letterContainer");
+
+const typedLetter = document.getElementById("typedLetter");
+
+const signature = document.getElementById("signature");
+
+// CUSTOMIZE YOUR LOVE LETTER HERE
+const loveMessage = `
+
+It's hard to start this one off considering I didn't write it on paper, but I just wanted to say that I love you.
+
+You and that beautiful smile make things so much better, and I'm happy to spend our first Valentine's together.
+
+#UDaGoat
+
+Te quiero mucho, Ebelyn.
+
+`;
+
+let charIndex = 0;
+
+function typeLetter() {
+
+    if (charIndex < loveMessage.length) {
+
+        typedLetter.textContent += loveMessage.charAt(charIndex);
+
+        charIndex++;
+
+        setTimeout(typeLetter, 45);
+
+    } else {
+
+        signature.style.display = "block";
+
+    }
+}
+
+openButton.addEventListener("click", () => {
+
+    welcomeScreen.style.display = "none";
+
+    letterContainer.style.display = "block";
+
+    typeLetter();
+
+});
+</script>
+
+</body>
+</html>
