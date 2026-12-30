@@ -15,17 +15,24 @@
         }
 
         body {
-            min-height: 100vh;
-            background: linear-gradient(135deg, #ffe6eb, #ffd1dc);
-            font-family: Georgia, serif;
+    min-height: 100vh;
+    min-height: 100dvh;
 
-            display: flex;
-            justify-content: center;
-            align-items: center;
+    background: linear-gradient(135deg, #ffe6eb, #ffd1dc);
+    font-family: Georgia, serif;
 
-            text-align: center;
-            overflow: hidden;
-        }
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    text-align: center;
+
+    overflow-x: hidden;
+    overflow-y: auto;
+
+    padding: 20px 0;
+}
 
         .container {
             padding: 30px;
@@ -109,9 +116,13 @@
     display: none;
     position: relative;
     z-index: 2;
+
     width: 100%;
     max-width: 650px;
+
     padding: 20px;
+    margin: auto;
+
     animation: fadeIn 1.5s ease;
 }
 
@@ -148,6 +159,32 @@
     font-size: 1.5rem;
     color: #a83255;
     text-align: right;
+}
+/* MOBILE OPTIMIZATION */
+
+@media (max-width: 600px) {
+
+    .letter-container {
+        padding: 10px;
+    }
+
+    .letter-paper {
+        padding: 30px 20px;
+        min-height: auto;
+    }
+
+    .letter-paper h2 {
+        font-size: 1.8rem;
+    }
+
+    #typedLetter {
+        font-size: 1.15rem;
+        line-height: 1.8;
+    }
+
+    .signature {
+        font-size: 1.3rem;
+    }
 }
     </style>
 </head>
